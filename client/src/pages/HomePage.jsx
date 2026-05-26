@@ -9,22 +9,28 @@ export default function HomePage() {
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [trendingSeries, setTrendingSeries] = useState([]);
   const [topRated, setTopRated] = useState([]);
+  const [indianMovies, setIndianMovies] = useState([]);
+  const [indianSeries, setIndianSeries] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [allRes, movieRes, tvRes, topRes] = await Promise.allSettled([
+        const [allRes, movieRes, tvRes, topRes, indMovieRes, indTvRes] = await Promise.allSettled([
           contentService.getTrending('all', 'day'),
           contentService.getTrending('movie', 'week'),
           contentService.getTrending('tv', 'week'),
           contentService.discover('movie', { sort_by: 'vote_average.desc', 'vote_count.gte': 500 }),
+          contentService.discover('movie', { with_origin_country: 'IN', sort_by: 'popularity.desc' }),
+          contentService.discover('tv', { with_origin_country: 'IN', sort_by: 'popularity.desc' }),
         ]);
 
         if (allRes.status === 'fulfilled') setTrending(allRes.value?.results || []);
         if (movieRes.status === 'fulfilled') setTrendingMovies(movieRes.value?.results || []);
         if (tvRes.status === 'fulfilled') setTrendingSeries(tvRes.value?.results || []);
         if (topRes.status === 'fulfilled') setTopRated(topRes.value?.results || []);
+        if (indMovieRes.status === 'fulfilled') setIndianMovies(indMovieRes.value?.results || []);
+        if (indTvRes.status === 'fulfilled') setIndianSeries(indTvRes.value?.results || []);
       } catch (err) {
         console.error('Failed to fetch content:', err);
       } finally {
@@ -39,7 +45,7 @@ export default function HomePage() {
     return (
       <div className="wv-home">
         <div className="wv-home__hero-skeleton skeleton" />
-        {[1, 2, 3].map((i) => (
+        {[1, 2, 3, 4, 5].map((i) => (
           <div key={i} className="wv-home__row-skeleton">
             <div className="skeleton" style={{ width: 200, height: 24, marginBottom: 16, marginLeft: 32 }} />
             <div className="wv-home__cards-skeleton">
@@ -66,10 +72,22 @@ export default function HomePage() {
         />
 
         <ContentRow
+          title="🇮🇳 Popular Indian Movies"
+          items={indianMovies.slice(0, 20)}
+          type="movie"
+        />
+
+        <ContentRow
           title="🎬 Trending Movies"
           items={trendingMovies.slice(0, 20)}
           type="movie"
           viewAllTo="/app/trending"
+        />
+
+        <ContentRow
+          title="📺 Popular Indian Shows"
+          items={indianSeries.slice(0, 20)}
+          type="tv"
         />
 
         <ContentRow
