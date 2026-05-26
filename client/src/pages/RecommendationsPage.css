@@ -1,0 +1,232 @@
+.wv-recs {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.wv-recs__header {
+  margin-bottom: 40px;
+}
+
+.wv-recs__title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wv-recs__subtitle {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+}
+
+.wv-recs__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.wv-recs__card {
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.wv-recs__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(124, 77, 255, 0.1);
+  border-color: var(--color-accent-glow);
+}
+
+.wv-recs__card-inner {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+.wv-recs__card-poster {
+  width: 100px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-tertiary);
+}
+
+.wv-recs__card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wv-recs__card-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--color-text-muted);
+}
+
+.wv-recs__card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wv-recs__card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.wv-recs__card-type {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent-light);
+  margin-bottom: 10px;
+}
+
+.wv-recs__card-reason {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.wv-recs__card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.wv-recs__card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+/* Loading state */
+.wv-recs__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 32px;
+  text-align: center;
+}
+
+.wv-recs__loading-icon {
+  font-size: 56px;
+  margin-bottom: 24px;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.wv-recs__loading-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.wv-recs__loading-subtext {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* Error / empty */
+.wv-recs__error {
+  text-align: center;
+  padding: 80px 32px;
+}
+
+.wv-recs__error-icon {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.wv-recs__error-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.wv-recs__error-text {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Refresh button */
+.wv-recs__refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  margin-top: 16px;
+}
+
+.wv-recs__refresh:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-accent);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .wv-recs {
+    padding: 24px;
+  }
+
+  .wv-recs__title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wv-recs {
+    padding: 20px 16px;
+  }
+
+  .wv-recs__title {
+    font-size: 24px;
+  }
+
+  .wv-recs__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wv-recs__card-poster {
+    width: 80px;
+    height: 120px;
+  }
+}

@@ -1,0 +1,112 @@
+.wv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.wv-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.wv-btn--sm {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+
+.wv-btn--md {
+  padding: 10px 22px;
+  font-size: 14px;
+}
+
+.wv-btn--lg {
+  padding: 14px 32px;
+  font-size: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.wv-btn--full {
+  width: 100%;
+}
+
+/* Variants */
+.wv-btn--primary {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  color: white;
+  box-shadow: 0 2px 12px var(--color-accent-glow);
+}
+
+.wv-btn--primary:hover:not(:disabled) {
+  box-shadow: 0 4px 20px var(--color-accent-glow);
+}
+
+.wv-btn--secondary {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.wv-btn--secondary:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+  border-color: var(--color-glass-highlight);
+}
+
+.wv-btn--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.wv-btn--ghost:hover:not(:disabled) {
+  background: var(--color-glass-bg);
+  color: var(--color-text-primary);
+}
+
+.wv-btn--danger {
+  background: linear-gradient(135deg, var(--color-error), #dc2626);
+  color: white;
+}
+
+.wv-btn--accent-outline {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.wv-btn--accent-outline:hover:not(:disabled) {
+  background: var(--color-accent-glow);
+}
+
+/* Icon */
+.wv-btn__icon {
+  display: flex;
+  align-items: center;
+  font-size: 1.1em;
+}
+
+/* Spinner */
+.wv-btn__spinner {
+  display: flex;
+  align-items: center;
+}
+
+.wv-btn__spinner svg {
+  width: 18px;
+  height: 18px;
+  animation: btn-spin 0.8s linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}

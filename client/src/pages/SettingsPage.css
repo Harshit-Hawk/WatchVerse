@@ -1,0 +1,222 @@
+.wv-settings {
+  padding: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.wv-settings__header {
+  margin-bottom: 40px;
+}
+
+.wv-settings__title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wv-settings__subtitle {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+
+/* Section */
+.wv-settings__section {
+  margin-bottom: 32px;
+}
+
+.wv-settings__section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wv-settings__section-desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+/* Setting Row */
+.wv-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+  transition: border-color var(--transition-fast);
+}
+
+.wv-settings__row:hover {
+  border-color: var(--color-glass-highlight);
+}
+
+.wv-settings__row-info {
+  flex: 1;
+}
+
+.wv-settings__row-label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.wv-settings__row-desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.wv-settings__row-value {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+/* Toggle Switch */
+.wv-settings__toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.wv-settings__toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.wv-settings__toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-hover);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border: 1px solid var(--color-border);
+}
+
+.wv-settings__toggle input:checked + .wv-settings__toggle-track {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.wv-settings__toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform var(--transition-fast);
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.wv-settings__toggle input:checked ~ .wv-settings__toggle-knob {
+  transform: translateX(22px);
+}
+
+/* Select */
+.wv-settings__select {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.wv-settings__select:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+/* Danger Zone */
+.wv-settings__danger {
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.wv-settings__danger-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-error);
+  margin-bottom: 12px;
+}
+
+.wv-settings__danger-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wv-settings__danger-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  background: var(--color-glass-bg);
+  transition: all var(--transition-fast);
+}
+
+.wv-settings__danger-btn:hover {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.wv-settings__danger-btn--destructive {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--color-error);
+}
+
+.wv-settings__danger-btn--destructive:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .wv-settings {
+    padding: 20px 16px;
+  }
+
+  .wv-settings__title {
+    font-size: 24px;
+  }
+
+  .wv-settings__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wv-settings__toggle,
+  .wv-settings__select,
+  .wv-settings__row-value {
+    margin-left: 0;
+  }
+}

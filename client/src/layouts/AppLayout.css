@@ -1,0 +1,17 @@
+.wv-app-layout {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+}
+
+.wv-app-layout__main {
+  min-height: 100vh;
+  transition: margin-left var(--transition-base);
+  padding-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .wv-app-layout__main {
+    margin-left: 0 !important;
+    padding-bottom: 70px;
+  }
+}

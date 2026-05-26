@@ -1,0 +1,177 @@
+.wv-tracking-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.wv-tracking-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.wv-tracking-modal__content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--color-border);
+}
+
+.wv-tracking-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wv-tracking-modal__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.wv-tracking-modal__close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  font-size: 20px;
+  transition: all var(--transition-fast);
+}
+
+.wv-tracking-modal__close:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.wv-tracking-modal__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wv-tracking-modal__group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Status Grid */
+.wv-tracking-modal__status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.wv-tracking-modal__status-grid button:first-child {
+  grid-column: 1 / -1;
+}
+
+.wv-tracking-modal__status-btn {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.wv-tracking-modal__status-btn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.wv-tracking-modal__status-btn.active {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent-light);
+  box-shadow: 0 0 16px rgba(124, 77, 255, 0.3);
+}
+
+/* Rating */
+.wv-tracking-modal__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wv-tracking-modal__star {
+  color: var(--color-border);
+  font-size: 24px;
+  transition: color 0.1s;
+}
+
+.wv-tracking-modal__star.active,
+.wv-tracking-modal__star:hover {
+  color: #fbbf24;
+}
+
+.wv-tracking-modal__rating-value {
+  margin-left: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Progress */
+.wv-tracking-modal__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wv-tracking-modal__progress input {
+  width: 80px;
+  padding: 8px 12px;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wv-tracking-modal__progress input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.wv-tracking-modal__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid var(--color-border);
+}
+
+.wv-tracking-modal__delete {
+  color: #ef4444;
+}
+
+.wv-tracking-modal__delete:hover {
+  background: rgba(239, 68, 68, 0.1);
+}

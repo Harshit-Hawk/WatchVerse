@@ -1,0 +1,86 @@
+.wv-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wv-input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.wv-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wv-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  transition: all var(--transition-fast);
+}
+
+.wv-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.wv-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+  outline: none;
+}
+
+.wv-input--with-icon {
+  padding-left: 44px;
+}
+
+.wv-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-text-muted);
+  font-size: 18px;
+  display: flex;
+  pointer-events: none;
+}
+
+.wv-input-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  padding: 4px;
+  transition: color var(--transition-fast);
+}
+
+.wv-input-toggle:hover {
+  color: var(--color-text-primary);
+}
+
+.wv-input-group--error .wv-input {
+  border-color: var(--color-error);
+}
+
+.wv-input-group--error .wv-input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+.wv-input-error {
+  font-size: 13px;
+  color: var(--color-error);
+}
+
+.wv-input-helper {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,72 @@
+.wv-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wv-auth-form__title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+.wv-auth-form__subtitle {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.wv-auth-form__error {
+  padding: 10px 14px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  color: #f87171;
+  font-size: 13px;
+  text-align: center;
+}
+
+.wv-auth-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wv-auth-form__link {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.wv-auth-form__link:hover {
+  color: var(--color-text-primary);
+}
+
+.wv-auth-form__link--accent {
+  color: var(--color-accent-light);
+  font-weight: 600;
+}
+
+.wv-auth-form__link--accent:hover {
+  color: var(--color-accent);
+}
+
+.wv-auth-form__footer {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Success state */
+.wv-auth-form--success {
+  align-items: center;
+  text-align: center;
+}
+
+.wv-auth-form__success-icon {
+  font-size: 48px;
+  color: var(--color-success);
+  margin-bottom: 8px;
+}
